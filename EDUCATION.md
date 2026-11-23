@@ -1,18 +1,68 @@
 # Education — a byte estimate, not a scan
 
-> **Rung:** `npm test` passes. Each field name costs 8 bytes plus the value size you pass. This does not call `get_table_rows` and it does not free RAM.  
-> **The test is the rule.** Official RAM is billed by the node, not by this sum. [WAX accounts and resources](https://docs.wax.io/build/core-concepts/accounts). An Antelope name is `[a-z1-5.]{1,12}` with no leading, trailing, or doubled dot.
+> **Rung:** `npm test` passes. Each field name costs 8 bytes plus the value size you pass. Does **not** call `get_table_rows` and does **not** free RAM.  
+> **The test is the rule.** Official billing is node-side: [WAX accounts and resources](https://docs.wax.io/build/core-concepts/accounts).
 
-## Predict, then run
+## Learning outcomes
 
-`SAMPLE_FIELDS` is `owner` (8 value bytes) and `id` (8 value bytes).
+| Level | After this file |
+| --- | --- |
+| Beginner | Estimate SAMPLE_FIELDS at budget 20 vs 32 |
+| Intermediate | Explain name costs and shortfall formula |
+| Masterclass | Separate the estimate from buyram / cleanup |
+
+---
+
+## Beginner — one scene
+
+`SAMPLE_FIELDS`: `owner` (8 value bytes) and `id` (8 value bytes).
 
 | Call | Locked result |
 | --- | --- |
 | `estimateRow(SAMPLE_FIELDS, 20)` | `{ bytes: 32, shortfall: 12 }` |
-| `estimateRow(SAMPLE_FIELDS, 32)` | shortfall `0`. The exact budget is not a shortfall. |
-| name `BAD` | not ok. Uppercase is not an Antelope name. |
+| `estimateRow(SAMPLE_FIELDS, 32)` | shortfall `0` |
+| name `BAD` | not ok — uppercase refused |
 
-`32` is `(8 + 8) + (8 + 8)`. The shortfall is `max(0, bytes - budget)`. A shortfall of 12 is not a transaction that buys RAM.
+`32 = (8+8) + (8+8)`. Shortfall is `max(0, bytes - budget)`.
 
-The HTTP examples include an Atomic Packs `unboxassets` row. That request is unsent, and it is not this estimate.
+```bash
+npm test
+```
+
+---
+
+## Intermediate
+
+| Rule | Detail |
+| --- | --- |
+| Field name cost | 8 bytes teaching constant |
+| Value size | caller argument |
+| Account names | `[a-z1-5.]{1,12}` — no leading/trailing/doubled `.` |
+
+### Attack → test
+
+| Attack | Lab behavior |
+| --- | --- |
+| Treat shortfall as buyram | not a transaction |
+| Uppercase name | refused |
+| Claim RAM was freed | estimate only |
+
+### Exercises
+
+1. SAMPLE at budget 20 — shortfall? (**12**.)  
+2. Exact budget 32 — shortfall? (**0**.)  
+3. Does this free RAM? (**No**.)
+
+---
+
+## Masterclass
+
+NeftyBlocks RAM recovery is a different product: [wax-neftyblocks-RAM-sweeper](https://github.com/pixel-journey/wax-neftyblocks-RAM-sweeper). This file never withdraws balances.
+
+---
+
+## What this course will not teach
+
+- Live table scans
+- Automatic `buyram` / `sellram`
+- That the estimate matches every node’s billable size
