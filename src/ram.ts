@@ -24,6 +24,19 @@ export function estimateRow(fields: readonly Field[], budget: number): RowEstima
   return { ok: true, bytes, shortfall: Math.max(0, bytes - budget) };
 }
 
+/**
+ * Bytes left under the budget after the listed fields.
+ * Zero when the row fills or exceeds the budget. Not a table scan.
+ */
+export function headroom(
+  fields: readonly Field[],
+  budget: number
+): { ok: false; reason: string } | { ok: true; spare: number; bytes: number } {
+  const row = estimateRow(fields, budget);
+  if (!row.ok) return row;
+  return { ok: true, spare: Math.max(0, budget - row.bytes), bytes: row.bytes };
+}
+
 export const SAMPLE_FIELDS: Field[] = [
   { name: "owner", valueBytes: 8 },
   { name: "id", valueBytes: 8 },
