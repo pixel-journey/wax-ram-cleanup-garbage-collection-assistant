@@ -55,6 +55,10 @@ npm test
 
 ---
 
+## An empty value still costs 8
+
+Two fields with value size `0` are `16` bytes. A budget of `31` against the sample `32` is shortfall `1` and spare `0`. [EMPTY-STILL-COSTS-EIGHT.md](EMPTY-STILL-COSTS-EIGHT.md).
+
 ## Masterclass
 
 NeftyBlocks RAM recovery is a different product: [wax-neftyblocks-RAM-sweeper](https://github.com/pixel-journey/wax-neftyblocks-RAM-sweeper). This file never withdraws balances.

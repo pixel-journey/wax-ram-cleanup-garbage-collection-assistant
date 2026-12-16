@@ -9,6 +9,8 @@ The course is [EDUCATION.md](./EDUCATION.md). `setrampayer` / `setlastpayer` are
 
 The earlier README described a live product. This tree does not ship that.
 
+Two fields with a value size of `0` still cost `16` bytes. [EMPTY-STILL-COSTS-EIGHT.md](EMPTY-STILL-COSTS-EIGHT.md).
+
 ## What is actually in the repo
 
 | Piece | Role |
