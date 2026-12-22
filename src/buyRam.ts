@@ -83,7 +83,7 @@ export function buildSellRam(input: {
   const free = freeBytes(input.snap);
   if (!free.ok) return free;
   if (input.bytes > free.free) {
-    return { ok: false, reason: `cannot sell ${input.bytes} bytes; only ${free.free} free"` };
+    return { ok: false, reason: `cannot sell ${input.bytes} bytes; only ${free.free} free` };
   }
   return {
     ok: true,
