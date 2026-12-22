@@ -5,6 +5,8 @@
 
 8 bytes per field name plus the value size. One unsigned buyrambytes for the shortfall. No table is scanned.
 
+Free bytes = `ram_quota - ram_usage`. Never sell more than free. Course: [BUY-SELL-RAM.md](./BUY-SELL-RAM.md).
+
 The course is [EDUCATION.md](./EDUCATION.md). `setrampayer` / `setlastpayer` are a different function, in `wax-atomicassets-v2-action-previews`. This file does not move a payer.
 
 The earlier README described a live product. This tree does not ship that.
@@ -15,7 +17,8 @@ Two fields with a value size of `0` still cost `16` bytes. [EMPTY-STILL-COSTS-EI
 
 | Piece | Role |
 | --- | --- |
-| `src/ram.ts` | The pure rules |
+| `src/ram.ts` | Field byte estimates |
+| `src/buyRam.ts` | Free RAM, buyrambytes, sellram shapes |
 | `src/ram.test.ts` | The claims in the verification log |
 | `src/usecases.ts` | HTTP requests, built and not sent |
 | `src/Demo.tsx` | Offline page |
