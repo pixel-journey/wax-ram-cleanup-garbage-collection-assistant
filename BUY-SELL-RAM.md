@@ -10,6 +10,8 @@ free = max(0, ram_quota - ram_usage)
 
 Those numbers come from chain `get_account` (family **chain**, not Hyperion). Unsent builder: `getAccount` in `src/api.ts`.
 
+`buyram` spends a WAX quantity and does **not** name a byte count. Do not swap that field with `buyrambytes`. Selling bytes is not an exact refund of a prior buy. Course: [BUYRAM-QUANT.md](BUYRAM-QUANT.md).
+
 ## Locked rules
 
 | Case | Result |
@@ -20,6 +22,7 @@ Those numbers come from chain `get_account` (family **chain**, not Hyperion). Un
 | `buyrambytes` 4096 | Unsigned `eosio::buyrambytes` |
 | `sellram` 2501 when free 2500 | Refused |
 | Cleanup | Not a global table scan |
+| `buyram` quant | No `bytes` field on the action |
 
 Payer and receiver on `buyrambytes` may differ (sponsor patterns). Selling is always against the account that holds the quota.
 
